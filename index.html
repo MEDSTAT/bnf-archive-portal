@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque nationale de France - Archives Numériques</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .search-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .search-section h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .resource-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .resource-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .resource-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .resource-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .resource-link:hover {
+            background: #764ba2;
+        }
+
+        .info-section {
+            background: #fff8e1;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin: 30px 0;
+        }
+
+        .info-section h3 {
+            color: #f57c00;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .quick-link-btn {
+            padding: 10px 20px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .quick-link-btn:hover {
+            background: #1e3c72;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Bibliothèque nationale de France</h1>
+            <p>Accédez aux Archives Numériques et Collections Patrimoniales</p>
+        </header>
+
+        <div class="main-content">
+            <div class="search-section">
+                <h2>🔍 Rechercher dans les Archives</h2>
+                <form class="search-form" id="searchForm">
+                    <input type="text" class="search-input" id="searchQuery" 
+                           placeholder="Recherchez des livres, manuscrits, images, cartes..." required>
+                    <button type="submit" class="search-btn">Rechercher</button>
+                </form>
+                <p style="color: #666; font-size: 0.95em;">
+                    💡 Astuce : Utilisez des guillemets pour une recherche exacte, ou des mots-clés pour une recherche large
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>ℹ️ À propos de la BnF</h3>
+                <p>
+                    La Bibliothèque nationale de France conserve plus de 15 millions de livres et imprimés, 
+                    des manuscrits médiévaux, des cartes anciennes, des photographies et bien plus encore. 
+                    Gallica, sa bibliothèque numérique, offre un accès gratuit à plus de 10 millions de documents.
+                </p>
+            </div>
+
+            <h2 style="color: #1e3c72; margin-bottom: 20px; font-size: 1.8em;">📖 Collections Principales</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card" onclick="window.open('https://gallica.bnf.fr/', '_blank')">
+                    <h3>🌐 Gallica</h3>
+                    <p>La bibliothèque numérique de la BnF avec plus de 10 millions de documents : livres, journaux, revues, images, cartes et manuscrits.</p>
+                    <a href="https://gallica.bnf.fr/" target="_blank" class="resource-link" onclick="event.stopPropagation()">Accéder à Gallica</a>
+                </div>
+
+                <div class="resource-card" onclick="window.open('https://catalogue.bnf.fr/', '_blank')">
+                    <h3>📚 Catalogue Général</h3>
+                    <p>Recherchez dans l'ensemble des collections de la BnF, y compris les documents non numérisés disponibles sur place.</p>
+                    <a href="https://catalogue.bnf.fr/" target="_blank" class="resource-link" onclick="event.stopPropagation()">Consulter le Catalogue</a>
+                </div>
+
+                <div class="resource-card" onclick="window.open('https://data.bnf.fr/', '_blank')">
+                    <h3>🔗 Data BnF</h3>
+                    <p>Explorez les données de la BnF : auteurs, œuvres, thèmes. Un outil pour la recherche et la découverte de connections.</p>
+                    <a href="https://data.bnf.fr/" target="_blank" class="resource-link" onclick="event.stopPropagation()">Explorer Data BnF</a>
+                </div>
+
+                <div class="resource-card" onclick="window.open('https://archivesetmanuscrits.bnf.fr/', '_blank')">
+                    <h3>📜 Archives et Manuscrits</h3>
+                    <p>Découvrez les manuscrits, archives personnelles et documents d'archives conservés à la BnF.</p>
+                    <a href="https://archivesetmanuscrits.bnf.fr/" target="_blank" class="resource-link" onclick="event.stopPropagation()">Voir les Manuscrits</a>
+                </div>
+
+                <div class="resource-card" onclick="window.open('https://images.bnf.fr/', '_blank')">
+                    <h3>🖼️ Images</h3>
+                    <p>Accédez à une collection exceptionnelle d'images : estampes, photographies, dessins et affiches.</p>
+                    <a href="https://images.bnf.fr/" target="_blank" class="resource-link" onclick="event.stopPropagation()">Découvrir les Images</a>
+                </div>
+
+                <div class="resource-card" onclick="window.open('https://www.bnf.fr/fr/collections-et-services', '_blank')">
+                    <h3>📑 Collections Spécialisées</h3>
+                    <p>Musique, cartes et plans, arts du spectacle, monnaies et médailles - explorez les collections thématiques.</p>
+                    <a href="https://www.bnf.fr/fr/collections-et-services" target="_blank" class="resource-link" onclick="event.stopPropagation()">Voir Plus</a>
+                </div>
+            </div>
+
+            <div class="info-section" style="background: #e8f5e9; border-left-color: #4caf50; margin-top: 40px;">
+                <h3>🎓 Ressources pour la Recherche</h3>
+                <div class="quick-links">
+                    <a href="https://www.bnf.fr/fr/faire-une-recherche-bibliographique" target="_blank" class="quick-link-btn">Guide de Recherche</a>
+                    <a href="https://www.bnf.fr/fr/demander-une-reproduction" target="_blank" class="quick-link-btn">Reproductions</a>
+                    <a href="https://www.bnf.fr/fr/sinformer-se-former" target="_blank" class="quick-link-btn">Formations</a>
+                    <a href="https://www.bnf.fr/fr/acces-distance-aux-ressources-numeriques" target="_blank" class="quick-link-btn">Accès à Distance</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 - Portail d'accès aux Archives de la Bibliothèque nationale de France</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">
+                Site non officiel - Pour le site officiel, visitez 
+                <a href="https://www.bnf.fr" target="_blank" style="color: #667eea; text-decoration: none;">www.bnf.fr</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchQuery').value;
+            if (query.trim()) {
+                // Open Gallica search with the query
+                const searchUrl = `https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=${encodeURIComponent(query)}`;
+                const gallicaUrl = `https://gallica.bnf.fr/ark:/12148/bpt6k1200210/f1.item.r=${encodeURIComponent(query)}.zoom`;
+                window.open(`https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=${encodeURIComponent(query)}&suggest=0`, '_blank');
+            }
+        });
+
+        // Add subtle animation on load
+        window.addEventListener('load', function() {
+            document.querySelector('.container').style.animation = 'fadeIn 0.5s ease-in';
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
