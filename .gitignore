@@ -1,0 +1,20 @@
+# INSTRUCTIONS: 
+# Rename this file to ".gitignore" (with a dot at the beginning, no .txt extension)
+# Or copy the content below and create a new file named ".gitignore"
+
+# ====== CONTENT TO COPY ======
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary Files
+*.tmp
+*.bak
